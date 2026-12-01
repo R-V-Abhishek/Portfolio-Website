@@ -10,30 +10,30 @@ const chapters = [
     title: "Detection & dataset quality",
     figure: "coverage",
     paragraphs: [
-      "Broadcast video carries inserted visuals — picture-in-picture, mobile clips, reference screens, text overlays — that a downstream system has to find reliably. A detector can look convincing on its training distribution and still miss what production actually shows it.",
-      "I trained successive detector generations as a loop: evaluate failures, cluster embeddings to find under-represented layouts and hard examples, rebalance the data, tune, and compare against controls. When a cheaper schedule could do the same job, I measured that too, running the expensive model only when the picture changed.",
+      "Video is full of visual elements that a downstream system has to find reliably. A detector can look convincing on its training distribution and still miss what production actually shows it.",
+      "I trained successive detector generations as a loop: evaluate failures, use embeddings to find under-represented patterns and hard examples, rebalance the data, tune, and compare against controls. When a cheaper inference schedule could do the same job, I measured that too.",
     ],
     contribution:
-      "Contribution: dataset curation and hard-example mining, iterative detector training, and cost-aware inference schedules.",
+      "Contribution: dataset curation and hard-example mining, iterative detector training, and cost-aware inference.",
   },
   {
-    id: "reframing",
-    title: "Real-time video reframing",
+    id: "realtime",
+    title: "Real-time video processing",
     figure: "vision",
     paragraphs: [
-      "Turning a landscape broadcast into a vertical frame means deciding, frame by frame, what matters: the speaker, the graphic, the text that must not be cut. Those decisions have to hold up live, not only offline.",
-      "I worked on both sides — bringing a streaming port of the pipeline to parity with its offline reference, and reworking the live layout engine in small, measured, test-backed changes. Each change named the failure it targeted and showed it fall, without regressing the rest.",
+      "Systems that act on live video have to make good decisions frame by frame, within a fixed latency budget, and stay stable as the content changes.",
+      "I worked on both sides: bringing a real-time implementation of a vision pipeline to parity with its offline reference, and improving a live processing engine in small, measured, test-backed changes. Each change named the failure it targeted and showed it fall, without regressing the rest.",
     ],
     contribution:
-      "Contribution: parity work on a streaming port, crop and layout rules, and per-change measurement.",
+      "Contribution: offline-to-real-time parity, decision rules, and per-change measurement.",
   },
   {
     id: "evaluation",
     title: "Evaluation & benchmarking",
     figure: "evaluation",
     paragraphs: [
-      "Good decisions need evidence that survives scrutiny. I built a regression harness that scores pipeline changes across categories of real content before release, and ran model bake-offs under the constraints that actually apply: licences, latency, and streams per GPU.",
-      "Some of the most useful results were negative ones. A human-labelled comparison surfaced a silent failure mode in a candidate model; a leakage check turned an impressive LLM headline into an honest baseline. Evaluating language-model output also meant checking timestamps, emotion labels, and length limits against context.",
+      "Good decisions need evidence that survives scrutiny. I built a regression harness that scores pipeline changes across categories of real content before release, and benchmarked open-source models under the constraints that actually apply: licences, latency, and throughput.",
+      "Some of the most useful results were negative ones. A human-labelled comparison surfaced a silent failure mode in a candidate model, and a leakage check turned an impressive LLM headline into an honest baseline. Evaluating language-model output also meant checking structured outputs and explicit constraints against context.",
     ],
     contribution:
       "Contribution: regression harnesses, model benchmarks, human-labelled evaluations, and LLM experiment design.",
@@ -43,11 +43,11 @@ const chapters = [
     title: "Progressive media rendering",
     figure: "media",
     paragraphs: [
-      "A preview is most useful while there is still time to act on it. I built a renderer that exposes HLS playlists and segments incrementally, with crossfades and deterministic caching, rather than waiting for the entire render.",
-      "The same work connected an agent interface to the renderer, so edits could flow through a structured tool protocol. The conceptual comparison below shows why progressive output makes a pipeline feel more responsive, without claiming specific timings.",
+      "A preview is most useful while there is still time to act on it. I worked on rendering that makes previews available progressively, with deterministic caching, rather than waiting for the entire output.",
+      "The conceptual comparison below shows why progressive output makes a pipeline feel more responsive, without claiming specific timings.",
     ],
     contribution:
-      "Contribution: progressive HLS previews, caching, and an editable agent-UI flow.",
+      "Contribution: progressive previews and caching in a media pipeline.",
   },
 ];
 ---
@@ -56,7 +56,7 @@ const chapters = [
   <PageIntro
     label="Industry / Amagi"
     title="Applied intelligence. Real-world constraints."
-    description="An internship across computer vision, real-time video reframing, evaluation, and media engineering."
+    description="An internship across computer vision, real-time video processing, evaluation, and media engineering."
   >
     <div class="tags">
       <span>Data Science Intern</span>

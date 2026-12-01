@@ -1,15 +1,15 @@
 export const capabilities = [
   {
     title: "Computer vision & deep learning",
-    text: "Iterative detector training, hard-example mining, and real-time model benchmarks for broadcast video.",
-    tools: ["Python", "YOLOv8", "DINOv2", "Optuna"],
+    text: "Iterative detector training, hard-example mining, and real-time model benchmarks for video.",
+    tools: ["Python", "YOLOv8", "Embeddings", "Optuna"],
     href: "experience/amagi/#coverage",
     link: "Vision work at Amagi",
   },
   {
     title: "NLP & agentic applications",
     text: "Bounded, audited tool use with human review, and pre-registered tests of what the model actually adds.",
-    tools: ["LangGraph", "Gemini", "llama.cpp", "MCP"],
+    tools: ["LangGraph", "Gemini", "llama.cpp", "Pydantic"],
     href: "projects/?topic=Agentic+AI",
     link: "Explore agentic work",
   },
