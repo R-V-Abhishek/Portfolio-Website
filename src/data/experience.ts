@@ -63,27 +63,27 @@ export const achievements = [
 ];
 export const pillars = [
   {
-    title: "Vision & dataset quality",
-    text: "Understanding coverage gaps, then improving the data behind the model.",
+    title: "Detection & dataset quality",
+    text: "Finding coverage gaps, then improving the data and the detector together.",
     anchor: "coverage",
-    tools: ["Python", "YOLOv8", "Scikit-learn"],
+    tools: ["Python", "YOLO", "DINOv2", "Optuna"],
   },
   {
-    title: "Overlay detection & inference",
-    text: "Comparing architectures and refining detection for varied broadcast layouts.",
-    anchor: "detection",
-    tools: ["Deep learning", "Computer vision"],
+    title: "Real-time video reframing",
+    text: "Keeping speakers, graphics, and text in frame as layouts change live.",
+    anchor: "reframing",
+    tools: ["Computer vision", "Active speaker detection"],
   },
   {
-    title: "Multimodal & agent evaluation",
-    text: "Evaluating context, timestamps, emotion, and constrained outputs.",
+    title: "Evaluation & benchmarking",
+    text: "Regression harnesses, model bake-offs, and honest LLM experiments.",
     anchor: "evaluation",
-    tools: ["LLMs", "LangGraph", "Langflow"],
+    tools: ["Human-labelled evaluation", "Gemini"],
   },
   {
     title: "Media pipelines",
     text: "Making previews useful earlier through progressive rendering.",
     anchor: "media",
-    tools: ["FFmpeg", "HLS", "Docker"],
+    tools: ["FFmpeg", "HLS", "MCP"],
   },
 ];

@@ -58,7 +58,7 @@ test("topic filtering, reset, reload, history, and collection isolation", async 
   await page.reload();
   await expect(page.locator("#ai [data-filter-item]:visible")).toHaveCount(1);
   await page.getByRole("button", { name: "NLP", exact: true }).click();
-  await expect(page.locator("#ai [data-filter-item]:visible")).toHaveCount(2);
+  await expect(page.locator("#ai [data-filter-item]:visible")).toHaveCount(3);
   await page.goBack();
   await expect(
     page.getByRole("button", { name: "Computer Vision", exact: true }),
@@ -68,7 +68,7 @@ test("topic filtering, reset, reload, history, and collection isolation", async 
     page.getByRole("heading", { name: "No projects match this filter" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Reset filters" }).click();
-  await expect(page.locator("#ai [data-filter-item]:visible")).toHaveCount(5);
+  await expect(page.locator("#ai [data-filter-item]:visible")).toHaveCount(6);
 });
 test("theme persistence and mobile keyboard menu", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
@@ -134,7 +134,7 @@ test("without JavaScript: all projects and mobile navigation remain available", 
   });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4321/projects/");
-  await expect(page.locator("#ai [data-filter-item]:visible")).toHaveCount(5);
+  await expect(page.locator("#ai [data-filter-item]:visible")).toHaveCount(6);
   await expect(
     page.locator(".nojs-nav").getByRole("link", { name: "About", exact: true }),
   ).toBeVisible();
