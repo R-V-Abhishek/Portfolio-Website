@@ -7,47 +7,47 @@ import { url } from "../../data/config";
 const chapters = [
   {
     id: "coverage",
-    title: "Vision & dataset coverage",
+    title: "Detection & dataset quality",
     figure: "coverage",
     paragraphs: [
-      "A detector can look convincing on its training distribution and still miss patterns it encounters in practice. I used clustering to compare training and production imagery and identify underrepresented visual layouts.",
-      "The work became an iterative loop: evaluate failures, investigate coverage gaps, expand the relevant samples, and fine-tune successive detector generations. The data was part of the model decision, rather than an afterthought.",
+      "Broadcast video carries inserted visuals — picture-in-picture, mobile clips, reference screens, text overlays — that a downstream system has to find reliably. A detector can look convincing on its training distribution and still miss what production actually shows it.",
+      "I trained successive detector generations as a loop: evaluate failures, cluster embeddings to find under-represented layouts and hard examples, rebalance the data, tune, and compare against controls. When a cheaper schedule could do the same job, I measured that too, running the expensive model only when the picture changed.",
     ],
     contribution:
-      "Contribution: distribution analysis, targeted dataset expansion, and iterative detector training.",
+      "Contribution: dataset curation and hard-example mining, iterative detector training, and cost-aware inference schedules.",
   },
   {
-    id: "detection",
-    title: "Overlay detection & inference",
+    id: "reframing",
+    title: "Real-time video reframing",
     figure: "vision",
     paragraphs: [
-      "Broadcast overlays vary in layout, scale, and visual context. I explored detection architectures and loss experiments, comparing options against the actual task rather than assuming a newer model would be the better choice.",
-      "Model selection and inference refinement went together: inspect where a candidate fails, make a focused change, and evaluate it again. Public illustrations here are synthetic and contain no proprietary assets.",
+      "Turning a landscape broadcast into a vertical frame means deciding, frame by frame, what matters: the speaker, the graphic, the text that must not be cut. Those decisions have to hold up live, not only offline.",
+      "I worked on both sides — bringing a streaming port of the pipeline to parity with its offline reference, and reworking the live layout engine in small, measured, test-backed changes. Each change named the failure it targeted and showed it fall, without regressing the rest.",
     ],
     contribution:
-      "Contribution: architecture exploration, loss experiments, model comparison, and inference refinement.",
+      "Contribution: parity work on a streaming port, crop and layout rules, and per-change measurement.",
   },
   {
     id: "evaluation",
-    title: "AI evaluation in context",
+    title: "Evaluation & benchmarking",
     figure: "evaluation",
     paragraphs: [
-      "Useful AI output has constraints beyond fluency. My evaluation work covered timestamp correction, contextual emotion annotation, and adherence to character limits.",
-      "Hybrid evaluation makes room for both mechanical checks and contextual judgment. A short output can satisfy a character limit while missing the meaning; a plausible annotation can still conflict with the surrounding context. Those failure modes need different checks.",
+      "Good decisions need evidence that survives scrutiny. I built a regression harness that scores pipeline changes across categories of real content before release, and ran model bake-offs under the constraints that actually apply: licences, latency, and streams per GPU.",
+      "Some of the most useful results were negative ones. A human-labelled comparison surfaced a silent failure mode in a candidate model; a leakage check turned an impressive LLM headline into an honest baseline. Evaluating language-model output also meant checking timestamps, emotion labels, and length limits against context.",
     ],
     contribution:
-      "Contribution: evaluation workflows for contextual quality and explicit output constraints.",
+      "Contribution: regression harnesses, model benchmarks, human-labelled evaluations, and LLM experiment design.",
   },
   {
     id: "media",
     title: "Progressive media rendering",
     figure: "media",
     paragraphs: [
-      "A preview is most useful while there is still time to act on it. I reworked an FFmpeg-based CPU rendering flow to expose HLS playlists and media segments incrementally, rather than waiting for the entire render.",
-      "This involved tradeoffs around CPU rendering, segment availability, and audio/video separation. The conceptual comparison below shows why progressive output can make a pipeline feel more responsive without claiming specific timings.",
+      "A preview is most useful while there is still time to act on it. I built a renderer that exposes HLS playlists and segments incrementally, with crossfades and deterministic caching, rather than waiting for the entire render.",
+      "The same work connected an agent interface to the renderer, so edits could flow through a structured tool protocol. The conceptual comparison below shows why progressive output makes a pipeline feel more responsive, without claiming specific timings.",
     ],
     contribution:
-      "Contribution: progressive HLS previews and refinement of the audio/video rendering flow.",
+      "Contribution: progressive HLS previews, caching, and an editable agent-UI flow.",
   },
 ];
 ---
@@ -56,7 +56,7 @@ const chapters = [
   <PageIntro
     label="Industry / Amagi"
     title="Applied intelligence. Real-world constraints."
-    description="An internship at the intersection of computer vision, AI evaluation, and media engineering."
+    description="An internship across computer vision, real-time video reframing, evaluation, and media engineering."
   >
     <div class="tags">
       <span>Data Science Intern</span>

@@ -22,7 +22,10 @@ fs.symlinkSync(
   "dir",
 );
 const dataPath = path.join(fixture, "src/data/projects.ts");
-fs.appendFileSync(dataPath, '\nprojects[0].detail = "template";\n');
+fs.appendFileSync(
+  dataPath,
+  '\nprojects.find((p) => p.slug === "expense-logger")!.detail = "template";\n',
+);
 const entryPath = path.join(fixture, "src/content/projects/template.mdx");
 const original = fs.readFileSync(entryPath, "utf8");
 function build(content) {
