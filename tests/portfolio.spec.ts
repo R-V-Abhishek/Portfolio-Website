@@ -54,7 +54,7 @@ test("topic filtering, reset, reload, history, and collection isolation", async 
     .click();
   await expect(page).toHaveURL(/topic=Computer\+Vision/);
   await expect(page.locator("#ai [data-filter-item]:visible")).toHaveCount(1);
-  await expect(page.locator("#passion .project-card")).toHaveCount(3);
+  await expect(page.locator("#passion .project-card")).toHaveCount(5);
   await page.reload();
   await expect(page.locator("#ai [data-filter-item]:visible")).toHaveCount(1);
   await page.getByRole("button", { name: "NLP", exact: true }).click();

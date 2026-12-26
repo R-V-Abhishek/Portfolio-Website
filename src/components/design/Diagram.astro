@@ -100,6 +100,29 @@ const points = Array.from({ length: 23 }, (_, i) => ({
         </div>
       ))}
     </div>
+  ) : kind === "select" ? (
+    <div class="select-art" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <div class="select-box">
+        <span class="mono">What is this?</span>
+      </div>
+    </div>
+  ) : kind === "hints" ? (
+    <div class="hints-art" aria-hidden="true">
+      <span class="mono">CMD+P / LABEL / COPY</span>
+      {[
+        ["a", "src/config/Config.zig"],
+        ["s", "0a147d21b"],
+        ["d", "https://ghostty.org"],
+      ].map(([key, match]) => (
+        <div class="mono">
+          <kbd>{key}</kbd>
+          <span>{match}</span>
+        </div>
+      ))}
+    </div>
   ) : kind === "spice" ? (
     <div class="spice-art">
       <span class="spice-word">
