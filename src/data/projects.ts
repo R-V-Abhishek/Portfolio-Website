@@ -11,6 +11,7 @@ export interface Project {
   homePlacement?: "featured" | "selected";
   repository?: string;
   demo?: string;
+  demoLabel?: string;
   detail?: string;
   figure: string;
 }
@@ -91,6 +92,33 @@ const entries: Project[] = [
     figure: "agent",
   },
   {
+    slug: "peek",
+    title: "Peek",
+    summary:
+      "Circle to Search for Firefox and Zen. Press a shortcut, drag a box around anything on the page, and search it with Google Lens or Bing. No account, API key, or tracking. Also works on Firefox for Android.",
+    collection: "passion",
+    topics: ["Browser extension"],
+    technologies: ["JavaScript", "WebExtensions"],
+    status: "On Firefox Add-ons",
+    order: 7,
+    repository: repo("Peek"),
+    demo: "https://addons.mozilla.org/firefox/addon/peek-circle-to-search/",
+    demoLabel: "Install the add-on",
+    figure: "select",
+  },
+  {
+    slug: "ghostty-hints",
+    title: "Ghostty hints",
+    summary:
+      "A fork of the Ghostty terminal for copying without the mouse. With my key bindings, Cmd+P then F, H, or U labels every file path, hash, or URL on screen; type a label to copy it. Extends quick-select work by Graziano Misuraca and link configuration by Josh Bode.",
+    collection: "passion",
+    topics: ["Developer tools"],
+    technologies: ["Zig", "GitHub Actions"],
+    order: 8,
+    repository: repo("ghostty"),
+    figure: "hints",
+  },
+  {
     slug: "artfolio",
     title: "ArtFolio",
     summary:
@@ -98,7 +126,7 @@ const entries: Project[] = [
     collection: "passion",
     topics: ["Creative software"],
     technologies: ["Flutter", "Dart", "Firebase"],
-    order: 7,
+    order: 9,
     repository: repo("ArtFolio"),
     figure: "art",
   },
@@ -111,7 +139,7 @@ const entries: Project[] = [
     topics: ["Learning tools"],
     technologies: ["FastAPI", "PostgreSQL", "React", "Auth0"],
     status: "Invitation-only",
-    order: 8,
+    order: 10,
     repository: repo("CA_Study_Guide"),
     figure: "study",
   },
@@ -123,7 +151,7 @@ const entries: Project[] = [
     collection: "passion",
     topics: ["Web applications"],
     technologies: ["React", "Node.js", "MongoDB"],
-    order: 9,
+    order: 11,
     repository: repo("SaffronSpice"),
     figure: "spice",
   },
@@ -135,7 +163,7 @@ const entries: Project[] = [
     collection: "coursework",
     topics: ["Optimisation"],
     technologies: ["Python", "scikit-learn", "NumPy"],
-    order: 10,
+    order: 12,
     repository: repo("concrete-strength-de-svr"),
     figure: "network",
   },
@@ -147,7 +175,7 @@ const entries: Project[] = [
     collection: "coursework",
     topics: ["Media systems"],
     technologies: ["Python", "JavaScript"],
-    order: 11,
+    order: 13,
     repository: repo("AMAGI_Course-VideoAndAudioFormatting"),
     figure: "music",
   },
@@ -159,7 +187,7 @@ const entries: Project[] = [
     collection: "coursework",
     topics: ["Machine learning"],
     technologies: ["Python"],
-    order: 12,
+    order: 14,
     repository: repo("AQI-Prediction-and-Health-Classification"),
     figure: "network",
   },
@@ -171,7 +199,7 @@ const entries: Project[] = [
     collection: "coursework",
     topics: ["Data analysis"],
     technologies: ["Pandas", "Seaborn"],
-    order: 13,
+    order: 15,
     repository: repo("Titanic-Dataset-EDA"),
     figure: "network",
   },
@@ -183,7 +211,7 @@ const entries: Project[] = [
     collection: "coursework",
     topics: ["Backend systems"],
     technologies: ["Node.js", "Express", "MongoDB"],
-    order: 14,
+    order: 16,
     repository: repo("eigen-restaking-api"),
     figure: "agent",
   },
@@ -195,7 +223,7 @@ const entries: Project[] = [
     collection: "coursework",
     topics: ["Compilers"],
     technologies: ["Flex", "Bison"],
-    order: 15,
+    order: 17,
     repository: repo("atm_project"),
     figure: "study",
   },
